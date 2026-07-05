@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FreshCrops | Fresh Produce & Food Trading</title>
+  <meta name="description" content="FreshCrops Trading L.L.C S.O.C - Fresh produce, food staples, bulk and retail trading for Saudi Arabia and UAE buyers." />
+  <meta name="keywords" content="FreshCrops, fresh produce, fruits, vegetables, grains, grocery, Saudi Arabia, UAE, trading" />
+  <meta name="theme-color" content="#4CAF50" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+  <style>
+    :root{
+      --green:#4CAF50;
+      --green-dark:#2E7D32;
+      --green-soft:#e8f5e9;
+      --text:#222;
+      --muted:#6b7280;
+      --bg:#fff;
+      --line:#e5e7eb;
+      --card:#fafafa;
+      --warning:#f59e0b;
+      --danger:#dc2626;
+      --shadow:0 8px 24px rgba(0,0,0,.08);
+      --radius:16px;
+      --container:1200px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:'Nunito',sans-serif;
+      color:var(--text);
+      background:#fff;
+    }
+    body.rtl{direction:rtl}
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+    button,input,select,textarea{font:inherit}
+    .container{width:min(var(--container),calc(100% - 32px));margin:auto}
+    .topbar{
+      background:#f8f8f8;border-bottom:1px solid var(--line);font-size:13px;color:#333
+    }
+    .topbar-inner,.header-inner,.footer-grid,.hero-content,.section-head,.newsletter,.payment-apps,.contact-grid,.about-grid,.product-layout,.checkout-grid{
+      display:flex;gap:16px
+    }
+    .topbar-inner,.header-inner,.newsletter,.payment-apps{align-items:center;justify-content:space-between}
+    .topbar .left,.topbar .right{display:flex;gap:18px;align-items:center;padding:8px 0}
+    header{
+      position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)
+    }
+    .header-inner{padding:14px 0}
+    .logo{display:flex;align-items:center;gap:14px;font-weight:900;font-size:28px;color:var(--green-dark);letter-spacing:-.5px}
+    .logo-mark{
+      width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--green-dark),var(--green));
+      display:grid;place-items:center;color:#fff;font-weight:800
+    }
+    nav{display:flex;gap:22px;align-items:center}
+    nav a{font-weight:700;color:#333;position:relative}
+    nav a.active, nav a:hover{color:var(--green-dark)}
+    nav a.active:after, nav a:hover:after{
+      content:"";position:absolute;left:0;right:0;bottom:-8px;height:3px;background:var(--green);border-radius:99px
+    }
+    .search-wrap{flex:1;max-width:420px;position:relative}
+    .search-wrap input{
+      width:100%;padding:13px 44px 13px 16px;border:1px solid var(--line);border-radius:999px;background:#f9fafb
+    }
+    .search-wrap i{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--muted)}
+    .header-actions{display:flex;gap:12px;align-items:center}
+    .pill-btn,.icon-btn,.cta,.ghost-btn,.small-btn{
+      border:0;cursor:pointer;transition:.22s ease
+    }
+    .pill-btn,.cta,.ghost-btn{
+      padding:11px 16px;border-radius:999px;font-weight:800
+    }
+    .pill-btn,.cta{background:var(--green);color:#fff}
+    .pill-btn:hover,.cta:hover{background:var(--green-dark);transform:translateY(-1px)}
+    .ghost-btn{background:#fff;border:1px solid var(--line)}
+    .ghost-btn:hover{border-color:var(--green);color:var(--green-dark)}
+    .icon-btn{
+      width:44px;height:44px;border-radius:12px;background:#f8faf8;border:1px solid var(--line);display:grid;place-items:center;color:var(--green-dark);position:relative
+    }
+    .icon-btn:hover{background:var(--green-soft)}
+    .badge{
+      position:absolute;top:-6px;right:-6px;background:var(--danger);color:#fff;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800
+    }
+    .menu-toggle{display:none}
+    .hero{
+      background:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.28)),url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1600&q=80') center/cover;
+      min-height:440px;color:#fff;display:flex;align-items:center
+    }
+    .hero-content{flex-direction:column;max-width:640px;padding:64px 0}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.15);padding:8px 14px;border-radius:999px;font-weight:700}
+    .hero h1{font-size:clamp(36px,6vw,64px);line-height:1.02;margin:12px 0}
+    .hero p{font-size:18px;max-width:560px;color:#f2f2f2;margin:0 0 20px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .hero .ghost-btn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4);color:#fff}
+    section{padding:42px 0}
+    .section-head{align-items:end;justify-content:space-between;margin-bottom:18px}
+    .section-head h2{margin:0;font-size:32px}
+    .sub{color:var(--muted)}
+    .promo-grid,.category-grid,.product-grid,.brand-grid,.value-grid{
+      display:grid;gap:18px
+    }
+    .promo-grid{grid-template-columns:repeat(3,1fr)}
+    .promo-card{
+      background:linear-gradient(135deg,#f5fff1,#fffaf0);border:1px solid #edf2ed;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;padding:22px;min-height:180px
+    }
+    .promo-card:nth-child(2){background:linear-gradient(135deg,#f2fcff,#eefcf5)}
+    .promo-card:nth-child(3){background:linear-gradient(135deg,#fff8ec,#f5fff0)}
+    .promo-copy h3{margin:0 0 6px;font-size:24px}
+    .promo-copy p{margin:0 0 12px;color:#555}
+    .promo-off{display:inline-block;background:#fff3cd;color:#7c5b00;padding:6px 10px;border-radius:999px;font-weight:800;font-size:12px}
+    .value-grid{grid-template-columns:repeat(4,1fr)}
+    .value-card,.category-card,.brand-card,.about-card,.contact-card{
+      background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 4px 18px rgba(0,0,0,.03)
+    }
+    .value-card{text-align:center}
+    .value-card i{width:56px;height:56px;border-radius:16px;background:var(--green-soft);display:grid;place-items:center;color:var(--green-dark);font-size:22px;margin:0 auto 12px}
+    .category-grid{grid-template-columns:repeat(6,1fr)}
+    .category-card{padding:16px;text-align:center;cursor:pointer}
+    .category-card:hover,.product-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+    .category-thumb{
+      height:110px;border-radius:14px;background:#f3faf3;padding:10px;display:grid;place-items:center;margin-bottom:12px;overflow:hidden
+    }
+    .category-thumb img{height:100%;width:100%;object-fit:contain}
+    .category-card h4{margin:0 0 4px}
+    .shop-toolbar{
+      display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px
+    }
+    .filters{display:flex;gap:10px;flex-wrap:wrap}
+    .filters select,.filters input{
+      padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:#fff
+    }
+    .product-grid{grid-template-columns:repeat(4,1fr)}
+    .product-card{
+      background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.22s ease;display:flex;flex-direction:column
+    }
+    .product-image{position:relative;background:linear-gradient(180deg,#f7fcf7,#fff);height:220px;display:grid;place-items:center;overflow:hidden}
+    .product-image img{width:100%;height:100%;object-fit:cover}
+    .stock-badge,.sale-badge{
+      position:absolute;top:12px;left:12px;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:800
+    }
+    .stock-badge{background:#e8f5e9;color:var(--green-dark)}
+    .sale-badge{right:12px;left:auto;background:#fff3cd;color:#8a6a00}
+    .product-body{padding:16px;display:flex;flex:1;flex-direction:column}
+    .product-title{font-size:18px;font-weight:800;margin:0 0 6px}
+    .product-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+    .price{font-weight:800;font-size:20px;color:var(--green-dark)}
+    .old-price{font-size:13px;color:#999;text-decoration:line-through}
+    .product-desc{color:var(--muted);font-size:14px;min-height:40px}
+    .product-actions{display:flex;gap:10px;margin-top:auto}
+    .product-actions .cta,.product-actions .ghost-btn{flex:1;padding:11px 12px;border-radius:12px}
+    .btn-mini{
+      padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer
+    }
+    .page{display:none}
+    .page.active{display:block}
+    .about-grid,.contact-grid,.product-layout,.checkout-grid{align-items:flex-start}
+    .about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:22px}
+    .about-image{border-radius:22px;overflow:hidden;min-height:380px;background:url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=80') center/cover}
+    .about-card h3,.contact-card h3{margin-top:0}
+    .product-layout{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+    .gallery-main{
+      border:1px solid var(--line);border-radius:22px;background:#fff;padding:20px;height:440px;display:grid;place-items:center
+    }
+    .gallery-main img{width:100%;height:100%;object-fit:contain}
+    .thumbs{display:flex;gap:10px;margin-top:12px;overflow:auto}
+    .thumbs button{
+      border:1px solid var(--line);background:#fff;border-radius:14px;padding:8px;min-width:86px;height:86px;cursor:pointer
+    }
+    .thumbs img{width:100%;height:100%;object-fit:contain}
+    .pd-price{font-size:34px;font-weight:800;color:var(--green-dark)}
+    .qty-box{
+      display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:12px;overflow:hidden
+    }
+    .qty-box button,.qty-box input{
+      width:44px;height:44px;border:0;background:#fff;text-align:center
+    }
+    .tabs{display:flex;gap:10px;border-bottom:1px solid var(--line);margin-top:20px}
+    .tab-btn{
+      padding:12px 14px;border:0;background:none;cursor:pointer;font-weight:800;color:#666;border-bottom:3px solid transparent
+    }
+    .tab-btn.active{color:var(--green-dark);border-color:var(--green)}
+    .tab-panel{padding:16px 0;color:#555}
+    .related-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    .contact-form input,.contact-form textarea{
+      width:100%;padding:14px;border:1px solid var(--line);border-radius:14px;margin-bottom:12px
+    }
+    .contact-form textarea{min-height:140px;resize:vertical}
+    .map{
+      border:0;width:100%;height:100%;min-height:360px;border-radius:18px
+    }
+    .checkout-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}
+    .form-card,.summary-card{
+      background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px
+    }
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .form-card input,.form-card select{
+      width:100%;padding:14px;border:1px solid var(--line);border-radius:14px;margin-bottom:12px
+    }
+    .payment-options{display:grid;gap:10px}
+    .pay-opt{
+      border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;gap:10px;align-items:center;cursor:pointer
+    }
+    .pay-opt.active{border-color:var(--green);background:var(--green-soft)}
+    .summary-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+    .summary-item img{width:64px;height:64px;border-radius:12px;object-fit:contain;background:#f8faf8;padding:6px}
+    .summary-total{display:flex;justify-content:space-between;font-size:22px;font-weight:800;padding-top:14px}
+    .brand-grid{grid-template-columns:repeat(5,1fr)}
+    .brand-card{text-align:center;color:#888;font-weight:800}
+    .brand-card i{font-size:28px;color:#bbb}
+    footer{background:#fafafa;border-top:1px solid var(--line);margin-top:40px}
+    .footer-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr .9fr;gap:24px;padding:34px 0}
+    .footer-title{font-weight:800;margin-bottom:12px}
+    .footer-links{display:grid;gap:10px;color:#555}
+    .newsletter{
+      background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:12px
+    }
+    .newsletter input{
+      flex:1;padding:12px 14px;border:1px solid var(--line);border-radius:12px
+    }
+    .socials{display:flex;gap:10px;margin-top:12px}
+    .socials a{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;background:#fff}
+    .socials a:hover{background:var(--green-soft);color:var(--green-dark)}
+    .legal{padding:16px 0;border-top:1px solid var(--line);text-align:center;color:#666;font-size:14px}
+    .cart-drawer{
+      position:fixed;top:0;right:-420px;width:min(420px,100%);height:100vh;background:#fff;box-shadow:-10px 0 30px rgba(0,0,0,.15);z-index:120;transition:.28s ease;display:flex;flex-direction:column
+    }
+    .cart-drawer.open{right:0}
+    .overlay{
+      position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;visibility:hidden;transition:.2s;z-index:110
+    }
+    .overlay.show{opacity:1;visibility:visible}
+    .cart-head,.cart-foot{padding:18px;border-bottom:1px solid var(--line)}
+    .cart-foot{border-top:1px solid var(--line);border-bottom:0;margin-top:auto}
+    .cart-items{padding:12px 18px;overflow:auto;display:flex;flex-direction:column;gap:12px}
+    .cart-item{
+      display:grid;grid-template-columns:72px 1fr auto;gap:12px;border:1px solid var(--line);border-radius:16px;padding:10px
+    }
+    .cart-item img{width:72px;height:72px;object-fit:contain;background:#f8faf8;border-radius:12px;padding:6px}
+    .cart-controls{display:flex;align-items:center;gap:8px;margin-top:8px}
+    .cart-controls button{
+      width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer
+    }
+    .toast-wrap{position:fixed;top:90px;right:16px;z-index:130;display:flex;flex-direction:column;gap:10px}
+    .toast{
+      background:#1f2937;color:#fff;padding:14px 16px;border-radius:14px;box-shadow:var(--shadow);transform:translateX(120%);animation:slideIn .35s forwards
+    }
+    @keyframes slideIn{to{transform:translateX(0)}}
+    .empty-state{text-align:center;color:#666;padding:30px 10px}
+    .mobile-nav{
+      display:none;padding:12px 0 16px;border-top:1px solid var(--line)
+    }
+    .mobile-nav a{display:block;padding:10px 0;font-weight:700}
+    .hidden{display:none!important}
+    .text-green{color:var(--green-dark)}
+    .center{text-align:center}
+    @media (max-width: 1100px){
+      .category-grid{grid-template-columns:repeat(3,1fr)}
+      .product-grid,.related-row{grid-template-columns:repeat(3,1fr)}
+      .promo-grid,.brand-grid,.value-grid{grid-template-columns:repeat(2,1fr)}
+      .footer-grid{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 860px){
+      nav,.search-wrap{display:none}
+      .menu-toggle{display:grid}
+      .mobile-nav.show{display:block}
+      .about-grid,.contact-grid,.product-layout,.checkout-grid{grid-template-columns:1fr}
+      .product-grid,.related-row{grid-template-columns:repeat(2,1fr)}
+      .hero{min-height:380px}
+      .footer-grid{grid-template-columns:1fr}
+    }
+    @media (max-width: 560px){
+      .promo-grid,.value-grid,.category-grid,.product-grid,.brand-grid,.related-row,.grid-2{grid-template-columns:1fr}
+      .hero h1{font-size:34px}
+      .header-inner{gap:10px}
+      .logo{font-size:20px}
+      .pill-btn,.cta,.ghost-btn{padding:10px 14px}
+      .container{width:min(var(--container),calc(100% - 20px))}
+      .promo-card{flex-direction:column;text-align:center}
+      .cart-drawer{width:100%}
+      .topbar .right{gap:10px}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="left">
+        <span><i class="fa-solid fa-location-dot text-green"></i> Saudi Arabia & UAE Supply</span>
+        <label>Currency:
+          <select id="currencyToggle" style="border:0;background:transparent;font-weight:700">
+            <option value="SAR">SAR</option>
+            <option value="AED">AED</option>
+          </select>
+        </label>
+      </div>
+      <div class="right">
+        <button class="btn-mini" id="langToggle">AR</button>
+        <span><i class="fa-solid fa-phone text-green"></i> +971 58 127 3079</span>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container">
+      <div class="header-inner">
+        <a href="#home" class="logo">
+          <img class="logo-mark" src="/logo.png" alt="FreshCrops logo" style="width:62px;height:62px;object-fit:contain;background:transparent;padding:0;border-radius:16px;filter:drop-shadow(0 8px 22px rgba(46,125,50,.45));transition:transform .3s ease">
+          <div><span style="color:#ff6f00">Fresh</span><span>Crops</span></div>
+        </a>
+
+        <nav id="desktopNav">
+          <a href="#home" data-route="home" class="nav-link active">Home</a>
+          <a href="#shop" data-route="shop" class="nav-link">Shop</a>
+          <a href="#categories" data-scroll="categories" class="nav-link">Categories</a>
+          <a href="#about" data-route="about" class="nav-link">About</a>
+          <a href="#contact" data-route="contact" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="search-wrap">
+          <input id="searchInput" type="text" placeholder="Search fruits, grains, dairy, frozen..." />
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+
+        <div class="header-actions">
+          <button class="icon-btn menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+          <button class="icon-btn" id="cartBtn" aria-label="Cart">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="badge" id="cartCount">0</span>
+          </button>
+        </div>
+      </div>
+      <div class="mobile-nav" id="mobileNav">
+        <a href="#home" data-route="home">Home</a>
+        <a href="#shop" data-route="shop">Shop</a>
+        <a href="#categories" data-scroll="categories">Categories</a>
+        <a href="#about" data-route="about">About</a>
+        <a href="#contact" data-route="contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="page-home" class="page active">
+      <div class="hero">
+        <div class="container">
+          <div class="hero-content">
+            <div class="eyebrow"><i class="fa-solid fa-leaf"></i> FreshCrops Trading L.L.C S.O.C</div>
+            <h1>Fresh produce and food staples you can trust.</h1>
+            <p>Supplying Saudi Arabia and UAE buyers with premium fruits, vegetables, grains, frozen foods and pantry essentials for retail and bulk orders.</p>
+            <div class="hero-actions">
+              <a href="#shop" class="cta">Shop Now</a>
+              <a href="#about" class="ghost-btn">Why FreshCrops</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section>
+        <div class="container">
+          <div class="promo-grid">
+            <div class="promo-card">
+              <div class="promo-copy">
+                <span class="promo-off">Bulk Offer</span>
+                <h3>Premium Lentils & Rice</h3>
+                <p>Starting from 12 SAR/kg for wholesale orders.</p>
+                <a href="#shop" class="pill-btn">Shop Staples</a>
+              </div>
+              <img loading="lazy" src="/__l5e/assets-v1/9af5f318-5a43-4e80-9a5a-678e94f637d6/rice.jpg" alt="Grains" style="width:170px;height:130px;object-fit:cover;border-radius:16px">
+            </div>
+            <div class="promo-card">
+              <div class="promo-copy">
+                <span class="promo-off">Fresh Arrival</span>
+                <h3>Saudi Market Fruits</h3>
+                <p>Apple, orange, banana, grapes and seasonal picks.</p>
+                <a href="#shop" class="pill-btn">Buy Fruits</a>
+              </div>
+              <img loading="lazy" src="https://images.unsplash.com/photo-1619566636858-adf3ef46400b?auto=format&fit=crop&w=500&q=80" alt="Fruits" style="width:170px;height:130px;object-fit:cover;border-radius:16px">
+            </div>
+            <div class="promo-card">
+              <div class="promo-copy">
+                <span class="promo-off">Retail + B2B</span>
+                <h3>Frozen & Dairy Essentials</h3>
+                <p>Fast-moving products with stable quality and supply.</p>
+                <a href="#shop" class="pill-btn">Explore</a>
+              </div>
+              <img loading="lazy" src="https://images.unsplash.com/photo-1628088062854-d1870b4553da?auto=format&fit=crop&w=500&q=80" alt="Dairy" style="width:170px;height:130px;object-fit:cover;border-radius:16px">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section style="padding-top:0">
+        <div class="container">
+          <div class="section-head center" style="display:block">
+            <h2>Why choose us?</h2>
+            <p class="sub">Reliable supply, quality assurance and responsive trade support.</p>
+          </div>
+          <div class="value-grid">
+            <div class="value-card"><i class="fa-solid fa-truck-fast"></i><h3>On-time delivery</h3><p class="sub">Efficient dispatch for retail and bulk buyers.</p></div>
+            <div class="value-card"><i class="fa-solid fa-boxes-stacked"></i><h3>Bulk & retail</h3><p class="sub">Flexible order sizes for B2C and B2B demand.</p></div>
+            <div class="value-card"><i class="fa-solid fa-shield-heart"></i><h3>Quality assurance</h3><p class="sub">Carefully selected products from trusted sources.</p></div>
+            <div class="value-card"><i class="fa-solid fa-headset"></i><h3>Trade support</h3><p class="sub">Dedicated support for sourcing and order follow-up.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="categories">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2>Top Categories</h2>
+              <div class="sub">Fresh and fast-moving essentials</div>
+            </div>
+            <a href="#shop" class="ghost-btn">View All</a>
+          </div>
+          <div class="category-grid" id="homeCategories"></div>
+        </div>
+      </section>
+
+      <section style="background:#fbfefb">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2>Featured Products</h2>
+              <div class="sub">Best sellers from FreshCrops</div>
+            </div>
+            <a href="#shop" class="ghost-btn">Load More Products</a>
+          </div>
+          <div class="product-grid" id="featuredProducts"></div>
+        </div>
+      </section>
+
+    </section>
+
+    <section id="page-shop" class="page">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Shop FreshCrops</h2>
+            <div class="sub">Custom-coded storefront with Shopify-style cart experience</div>
+          </div>
+        </div>
+        <div class="shop-toolbar">
+          <div class="filters">
+            <select id="categoryFilter"><option value="">All Categories</option></select>
+            <select id="availabilityFilter">
+              <option value="">Availability</option>
+              <option value="in">In Stock</option>
+              <option value="out">Out of Stock</option>
+            </select>
+            <select id="sortFilter">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name-asc">Name: A to Z</option>
+            </select>
+          </div>
+          <div class="sub"><span id="resultCount">0</span> products</div>
+        </div>
+        <div class="product-grid" id="shopProducts"></div>
+      </div>
+    </section>
+
+    <section id="page-product" class="page">
+      <div class="container" id="productPage"></div>
+    </section>
+
+    <section id="page-about" class="page">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>About FreshCrops</h2>
+            <div class="sub">Trusted fresh produce and food trading partner</div>
+          </div>
+        </div>
+        <div class="about-grid">
+          <div class="about-card">
+            <h3>Our Story</h3>
+            <p>FreshCrops serves B2B and B2C buyers with a dependable range of fresh fruits, vegetables, food staples, frozen goods and dairy essentials. Our focus is simple: consistent quality, transparent trading and timely fulfillment.</p>
+            <h3>Mission</h3>
+            <p>To supply quality food products efficiently across Saudi Arabia and the UAE while building long-term trust with retailers, wholesalers, restaurants and households.</p>
+            <h3>Why FreshCrops</h3>
+            <ul>
+              <li>Fresh and bulk-ready sourcing model</li>
+              <li>Responsive order handling for trade clients</li>
+              <li>Flexible retail and wholesale quantities</li>
+              <li>Professional storefront and smooth checkout flow</li>
+            </ul>
+          </div>
+          <div class="about-image"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-contact" class="page">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Contact FreshCrops</h2>
+            <div class="sub">Sales inquiries, sourcing requests and partnerships</div>
+          </div>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>Send us a message</h3>
+            <form class="contact-form" id="contactForm">
+              <input type="text" id="contactName" placeholder="Full Name" required>
+              <input type="email" id="contactEmail" placeholder="Email Address" required>
+              <input type="tel" id="contactPhone" placeholder="Phone Number" required>
+              <textarea id="contactMessage" placeholder="Tell us what products you need..." required></textarea>
+              <button class="cta" type="submit">Send Inquiry</button>
+            </form>
+          </div>
+          <div class="contact-card">
+            <h3>Company Details</h3>
+            <p><strong>FreshCrops Trading L.L.C S.O.C</strong></p>
+            <p>Office no-204-D-63, R118, Al Suq Al Kabeer, Bur Dubai, Dubai, UAE</p>
+            <p><strong>Phone:</strong> +971 58 127 3079</p>
+            <p><strong>TRN:</strong> 105031785600003</p>
+            <p><strong>Trade License:</strong> 1519098 — Dubai Economy and Tourism</p>
+            <iframe class="map" loading="lazy" src="https://www.google.com/maps?q=Bur%20Dubai&output=embed"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-checkout" class="page">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Checkout</h2>
+            <div class="sub">Complete your order securely</div>
+          </div>
+        </div>
+        <div class="checkout-grid">
+          <div class="form-card">
+            <h3>Shipping Details</h3>
+            <form id="checkoutForm">
+              <div class="grid-2">
+                <input required id="firstName" placeholder="First Name">
+                <input required id="lastName" placeholder="Last Name">
+              </div>
+              <input required id="companyName" placeholder="Company Name (optional)">
+              <input required id="email" type="email" placeholder="Email Address">
+              <input required id="phone" placeholder="Phone Number">
+              <input required id="address1" placeholder="Address Line 1">
+              <div class="grid-2">
+                <input required id="city" placeholder="City">
+                <select required id="country">
+                  <option value="Saudi Arabia">Saudi Arabia</option>
+                  <option value="United Arab Emirates">United Arab Emirates</option>
+                </select>
+              </div>
+              <h3>Payment Method</h3>
+              <div class="payment-options" id="paymentOptions">
+                <div class="pay-opt active" data-pay="cod"><input type="radio" name="pay" checked> Cash on Delivery</div>
+                <div class="pay-opt" data-pay="card"><input type="radio" name="pay"> Card Payment (Demo)</div>
+                <div class="pay-opt" data-pay="bank"><input type="radio" name="pay"> Bank Transfer</div>
+              </div>
+              <div id="cardFields" class="hidden" style="margin-top:12px">
+                <div class="grid-2">
+                  <input placeholder="Card Number">
+                  <input placeholder="MM/YY">
+                </div>
+                <div class="grid-2">
+                  <input placeholder="Cardholder Name">
+                  <input placeholder="CVV">
+                </div>
+              </div>
+              <button class="cta" type="submit" style="margin-top:16px;width:100%">Place Order</button>
+            </form>
+          </div>
+          <div class="summary-card">
+            <h3>Order Summary</h3>
+            <div id="checkoutItems"></div>
+            <div class="summary-total"><span>Total</span><span id="checkoutTotal">SAR 0.00</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-confirmation" class="page">
+      <div class="container">
+        <div class="form-card center" style="max-width:760px;margin:auto">
+          <div style="width:84px;height:84px;background:var(--green-soft);color:var(--green-dark);display:grid;place-items:center;border-radius:50%;margin:0 auto 18px;font-size:36px">
+            <i class="fa-solid fa-check"></i>
+          </div>
+          <h2>Order Confirmed</h2>
+          <p class="sub">Thank you for ordering from FreshCrops. Your request has been received and our team will contact you shortly for fulfillment and confirmation.</p>
+          <div id="confirmationDetails" style="text-align:left;max-width:480px;margin:20px auto"></div>
+          <a href="#shop" class="cta">Continue Shopping</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <div class="logo" style="margin-bottom:10px">
+          <img class="logo-mark" src="/logo.png" alt="FreshCrops logo" style="width:62px;height:62px;object-fit:contain;background:transparent;padding:0;border-radius:16px;filter:drop-shadow(0 8px 22px rgba(46,125,50,.45));transition:transform .3s ease">
+          <div><span style="color:#ff6f00">Fresh</span><span>Crops</span></div>
+        </div>
+        <div class="sub">Fresh produce, food staples, bulk & retail trading for Saudi Arabia and UAE buyers.</div>
+        <div class="newsletter">
+          <div style="font-weight:800">Subscribe for our offer news</div>
+          <input type="email" id="newsletterEmail" placeholder="Enter your email address">
+          <button class="pill-btn" id="newsletterBtn">Subscribe</button>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">Quick Links</div>
+        <div class="footer-links">
+          <a href="#home">Home</a>
+          <a href="#shop">Shop</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+          <a href="#checkout">Checkout</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">Payment & App</div>
+        <div class="payment-apps" style="justify-content:flex-start;gap:10px;flex-wrap:wrap">
+          <span class="btn-mini"><i class="fa-brands fa-cc-mastercard"></i></span>
+          <span class="btn-mini"><i class="fa-brands fa-cc-visa"></i></span>
+          <span class="btn-mini"><i class="fa-brands fa-cc-paypal"></i></span>
+          <span class="btn-mini"><i class="fa-solid fa-building-columns"></i></span>
+        </div>
+        <div class="socials">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">Legal & Contact</div>
+        <div class="footer-links" style="font-size:14px">
+          <div>FreshCrops Trading L.L.C S.O.C</div>
+          <div>Tax Registration Number (TRN): 105031785600003</div>
+          <div>Registered Address: Office no-204-D-63, R118, Al Suq Al Kabeer, Bur Dubai, Dubai, UAE</div>
+          <div>Contact Number: +971 58 127 3079</div>
+          <div>Trade License No: 1519098 — Issued by Dubai Economy and Tourism</div>
+        </div>
+      </div>
+    </div>
+    <div class="container legal">Powered by FreshCrops custom storefront</div>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-head" style="display:flex;justify-content:space-between;align-items:center">
+      <h3 style="margin:0">Your Cart</h3>
+      <button class="icon-btn" id="closeCart"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-foot">
+      <div style="display:flex;justify-content:space-between;font-weight:800;font-size:20px;margin-bottom:14px">
+        <span>Subtotal</span><span id="cartSubtotal">SAR 0.00</span>
+      </div>
+      <div style="display:flex;gap:10px">
+        <a href="#shop" class="ghost-btn" style="flex:1;text-align:center" id="viewCartBtn">View Cart</a>
+        <a href="#checkout" class="cta" style="flex:1;text-align:center" id="checkoutBtn">Checkout</a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script>
+    const app = {
+      currency: localStorage.getItem('fc_currency') || 'SAR',
+      lang: localStorage.getItem('fc_lang') || 'EN',
+      cart: JSON.parse(localStorage.getItem('fc_cart') || '[]'),
+      payment: 'cod'
+    };
+
+    const rateMap = { SAR: 1, AED: 0.98 };
+    const symbols = { SAR: 'SAR', AED: 'AED' };
+
+    const categories = [
+      { id:'Fruits', name:'Fruits', img:'https://images.unsplash.com/photo-1619566636858-adf3ef46400b?auto=format&fit=crop&w=400&q=80' },
+      { id:'Vegetables', name:'Vegetables', img:'https://images.unsplash.com/photo-1566385101042-1a0aa0c1268c?auto=format&fit=crop&w=400&q=80' },
+      { id:'Grains', name:'Grains', img:'/__l5e/assets-v1/9af5f318-5a43-4e80-9a5a-678e94f637d6/rice.jpg' },
+      { id:'Frozen', name:'Frozen', img:'/__l5e/assets-v1/1293d2da-13ba-4b7d-9a2a-b2deb22d4643/frozen-meat.jpg' },
+      { id:'Dairy', name:'Dairy', img:'https://images.unsplash.com/photo-1628088062854-d1870b4553da?auto=format&fit=crop&w=400&q=80' },
+      { id:'Staples', name:'Staples', img:'https://images.unsplash.com/photo-1573246123716-6b1782bfc499?auto=format&fit=crop&w=400&q=80' }
+    ];
+
+    const products = [
+      {id:1,slug:'premium-red-apple',name:'Premium Red Apple',category:'Fruits',price:9.5,oldPrice:11,stock:40,featured:true,badge:'11% OFF',desc:'Crisp imported apples packed for retail and wholesale.',images:['https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?auto=format&fit=crop&w=900&q=80','https://images.unsplash.com/photo-1570913149827-d2ac84ab3f9a?auto=format&fit=crop&w=900&q=80']},
+      {id:2,slug:'sweet-orange',name:'Sweet Orange',category:'Fruits',price:8.0,oldPrice:9.5,stock:35,featured:true,badge:'Fresh',desc:'Juicy oranges with vibrant flavor and reliable quality.',images:['https://images.unsplash.com/photo-1580052614034-c55d20bfee3b?auto=format&fit=crop&w=900&q=80']},
+      {id:3,slug:'strawberry-box',name:'Strawberry Box',category:'Fruits',price:14.0,oldPrice:17,stock:22,featured:true,badge:'20% OFF',desc:'Bright red strawberries ideal for retail shelves and desserts.',images:['https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=900&q=80']},
+      {id:4,slug:'green-grapes',name:'Green Grapes',category:'Fruits',price:12.0,oldPrice:13.5,stock:18,featured:true,badge:'10% OFF',desc:'Fresh green grapes selected for sweetness and shelf life.',images:['https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=900&q=80']},
+      {id:5,slug:'banana-bunch',name:'Banana Bunch',category:'Fruits',price:6.5,oldPrice:0,stock:50,featured:false,badge:'In Stock',desc:'Popular banana variety for everyday consumption.',images:['https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=900&q=80']},
+      {id:6,slug:'fresh-carrot',name:'Fresh Carrot',category:'Vegetables',price:4.5,oldPrice:0,stock:45,featured:false,badge:'In Stock',desc:'Clean and fresh carrots for retail and catering supply.',images:['https://images.unsplash.com/photo-1445282768818-728615cc910a?auto=format&fit=crop&w=900&q=80']},
+      {id:7,slug:'broccoli-florets',name:'Broccoli Florets',category:'Vegetables',price:7.0,oldPrice:8.2,stock:20,featured:false,badge:'15% OFF',desc:'Green broccoli packed with freshness.',images:['https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?auto=format&fit=crop&w=900&q=80']},
+      {id:8,slug:'frozen-mixed-vegetables',name:'Frozen Mixed Vegetables',category:'Frozen',price:11.0,oldPrice:0,stock:27,featured:false,badge:'Frozen',desc:'Quick and convenient frozen vegetable mix.',images:['/__l5e/assets-v1/1293d2da-13ba-4b7d-9a2a-b2deb22d4643/frozen-meat.jpg']},
+      {id:9,slug:'basmati-rice-5kg',name:'Basmati Rice 5kg',category:'Grains',price:28.0,oldPrice:31,stock:33,featured:true,badge:'Hot',desc:'Long-grain basmati rice suitable for homes and restaurants.',images:['/__l5e/assets-v1/9af5f318-5a43-4e80-9a5a-678e94f637d6/rice.jpg']},
+      {id:10,slug:'red-lentils-1kg',name:'Red Lentils 1kg',category:'Staples',price:12.0,oldPrice:0,stock:60,featured:true,badge:'Best Seller',desc:'Cleaned premium red lentils for fast-moving grocery demand.',images:['https://images.unsplash.com/photo-1515543904379-3d757afe72e4?auto=format&fit=crop&w=900&q=80']},
+      {id:11,slug:'whole-milk-1l',name:'Whole Milk 1L',category:'Dairy',price:5.5,oldPrice:0,stock:41,featured:false,badge:'Daily Fresh',desc:'Reliable dairy essential for retail stores.',images:['https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=900&q=80']},
+      {id:12,slug:'butter-block',name:'Butter Block',category:'Dairy',price:10.5,oldPrice:12,stock:16,featured:false,badge:'12% OFF',desc:'Creamy butter for households and bakeries.',images:['https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?auto=format&fit=crop&w=900&q=80']},
+      {id:13,slug:'green-peas-frozen',name:'Frozen Green Peas',category:'Frozen',price:9.0,oldPrice:10,stock:24,featured:false,badge:'Cold Chain',desc:'Individually quick frozen green peas.',images:['/__l5e/assets-v1/1293d2da-13ba-4b7d-9a2a-b2deb22d4643/frozen-meat.jpg']},
+      {id:14,slug:'yellow-corn',name:'Yellow Corn',category:'Vegetables',price:5.0,oldPrice:0,stock:0,featured:false,badge:'Sold Out',desc:'Seasonal yellow corn supply.',images:['https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=900&q=80']}
+    ];
+
+    const t = {
+      EN: { shopNow:'Shop Now', added:'Added to cart', empty:'Your cart is empty', sent:'Inquiry sent successfully', subscribed:'Subscribed successfully' },
+      AR: { shopNow:'تسوق الآن', added:'تمت الإضافة إلى السلة', empty:'سلتك فارغة', sent:'تم إرسال الاستفسار', subscribed:'تم الاشتراك بنجاح' }
+    };
+
+    const $ = s => document.querySelector(s);
+    const $$ = s => [...document.querySelectorAll(s)];
+
+    function price(v){
+      const val = (v * rateMap[app.currency]).toFixed(2);
+      return `${symbols[app.currency]} ${val}`;
+    }
+
+    function saveCart(){
+      localStorage.setItem('fc_cart', JSON.stringify(app.cart));
+    }
+
+    function toast(msg){
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      $('#toastWrap').appendChild(el);
+      setTimeout(()=>{el.style.opacity='0';el.style.transform='translateX(120%)';},2200);
+      setTimeout(()=>el.remove(),2700);
+    }
+
+    function getCartCount(){
+      return app.cart.reduce((a,b)=>a+b.qty,0);
+    }
+
+    function getCartSubtotal(){
+      return app.cart.reduce((sum,item)=>{
+        const p = products.find(x=>x.id===item.id);
+        return sum + (p ? p.price * item.qty : 0);
+      },0);
+    }
+
+    function renderCategories(){
+      const html = categories.map(c=>`
+        <a href="#shop" class="category-card" onclick="setCategoryFilter('${c.id}')">
+          <div class="category-thumb"><img loading="lazy" src="${c.img}" alt="${c.name}"></div>
+          <h4>${c.name}</h4>
+          <div class="sub">Shop ${c.name}</div>
+        </a>
+      `).join('');
+      $('#homeCategories').innerHTML = html;
+      $('#categoryFilter').innerHTML = `<option value="">All Categories</option>` + categories.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+    }
+
+    function productCard(p){
+      return `
+        <div class="product-card">
+          <div class="product-image">
+            <span class="stock-badge">${p.stock>0?'In Stock':'Out of Stock'}</span>
+            <span class="sale-badge">${p.badge}</span>
+            <img loading="lazy" src="${p.images[0]}" alt="${p.name}">
+          </div>
+          <div class="product-body">
+            <div class="product-title">${p.name}</div>
+            <div class="product-meta">
+              <div class="price">${price(p.price)}</div>
+              ${p.oldPrice?`<div class="old-price">${price(p.oldPrice)}</div>`:''}
+            </div>
+            <div class="product-desc">${p.desc}</div>
+            <div class="product-actions">
+              <button class="ghost-btn" onclick="viewProduct('${p.slug}')">Quick View</button>
+              <button class="cta" ${p.stock===0?'disabled style="opacity:.5;cursor:not-allowed"':''} onclick="addToCart(${p.id})"><i class="fa-solid fa-cart-plus"></i> Add</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFeatured(){
+      $('#featuredProducts').innerHTML = products.filter(p=>p.featured).slice(0,8).map(productCard).join('');
+    }
+
+    function getFilteredProducts(){
+      let list = [...products];
+      const q = $('#searchInput').value.trim().toLowerCase();
+      const cat = $('#categoryFilter')?.value || '';
+      const av = $('#availabilityFilter')?.value || '';
+      const sort = $('#sortFilter')?.value || 'featured';
+
+      if(q) list = list.filter(p=>[p.name,p.category,p.desc].join(' ').toLowerCase().includes(q));
+      if(cat) list = list.filter(p=>p.category===cat);
+      if(av==='in') list = list.filter(p=>p.stock>0);
+      if(av==='out') list = list.filter(p=>p.stock===0);
+
+      if(sort==='price-asc') list.sort((a,b)=>a.price-b.price);
+      if(sort==='price-desc') list.sort((a,b)=>b.price-a.price);
+      if(sort==='name-asc') list.sort((a,b)=>a.name.localeCompare(b.name));
+      if(sort==='featured') list.sort((a,b)=>(b.featured-a.featured) || a.price-b.price);
+
+      return list;
+    }
+
+    function renderShop(){
+      const list = getFilteredProducts();
+      $('#shopProducts').innerHTML = list.map(productCard).join('');
+      $('#resultCount').textContent = list.length;
+    }
+
+    function addToCart(id, qty=1){
+      const p = products.find(x=>x.id===id);
+      if(!p || p.stock===0) return;
+      const existing = app.cart.find(x=>x.id===id);
+      if(existing){
+        if(existing.qty + qty > p.stock){ toast(`Max stock: ${p.stock}`); return; }
+        existing.qty += qty;
+      }else{
+        app.cart.push({id,qty});
+      }
+      saveCart();
+      updateCartUI();
+      openCart();
+      toast(`${p.name} — ${t[app.lang].added}`);
+    }
+
+    function updateCartUI(){
+      $('#cartCount').textContent = getCartCount();
+      $('#cartSubtotal').textContent = price(getCartSubtotal());
+      renderCartItems();
+      renderCheckoutSummary();
+    }
+
+    function renderCartItems(){
+      if(!app.cart.length){
+        $('#cartItems').innerHTML = `<div class="empty-state">${t[app.lang].empty}</div>`;
+        return;
+      }
+      $('#cartItems').innerHTML = app.cart.map(item=>{
+        const p = products.find(x=>x.id===item.id);
+        if(!p) return '';
+        return `
+          <div class="cart-item">
+            <img src="${p.images[0]}" alt="${p.name}">
+            <div>
+              <div style="font-weight:800">${p.name}</div>
+              <div class="sub">${price(p.price)}</div>
+              <div class="cart-controls">
+                <button onclick="changeQty(${p.id},-1)">-</button>
+                <strong>${item.qty}</strong>
+                <button onclick="changeQty(${p.id},1)">+</button>
+                <button onclick="removeItem(${p.id})" style="margin-left:6px;color:var(--danger)"><i class="fa-solid fa-trash"></i></button>
+              </div>
+            </div>
+            <div style="font-weight:800">${price(p.price*item.qty)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function changeQty(id, delta){
+      const item = app.cart.find(x=>x.id===id);
+      const p = products.find(x=>x.id===id);
+      if(!item || !p) return;
+      item.qty += delta;
+      if(item.qty < 1) app.cart = app.cart.filter(x=>x.id!==id);
+      if(item.qty > p.stock){ item.qty = p.stock; toast(`Max stock: ${p.stock}`); }
+      saveCart();
+      updateCartUI();
+    }
+
+    function removeItem(id){
+      app.cart = app.cart.filter(x=>x.id!==id);
+      saveCart();
+      updateCartUI();
+    }
+
+    function openCart(){
+      $('#cartDrawer').classList.add('open');
+      $('#overlay').classList.add('show');
+    }
+
+    function closeCart(){
+      $('#cartDrawer').classList.remove('open');
+      $('#overlay').classList.remove('show');
+    }
+
+    function viewProduct(slug){
+      location.hash = `product/${slug}`;
+    }
+
+    function renderProduct(slug){
+      const p = products.find(x=>x.slug===slug);
+      if(!p){ location.hash='#shop'; return; }
+      const related = products.filter(x=>x.category===p.category && x.id!==p.id).slice(0,4);
+      $('#productPage').innerHTML = `
+        <div class="product-layout">
+          <div>
+            <div class="gallery-main"><img id="mainProductImg" src="${p.images[0]}" alt="${p.name}"></div>
+            <div class="thumbs">
+              ${p.images.map(img=>`<button onclick="document.getElementById('mainProductImg').src='${img}'"><img src="${img}" alt=""></button>`).join('')}
+            </div>
+          </div>
+          <div>
+            <div class="sub">${p.category}</div>
+            <h1 style="margin:6px 0 10px">${p.name}</h1>
+            <div class="pd-price">${price(p.price)} ${p.oldPrice?`<span class="old-price" style="font-size:16px;margin-left:8px">${price(p.oldPrice)}</span>`:''}</div>
+            <p class="sub">${p.desc}</p>
+            <div style="margin:14px 0"><span class="stock-badge" style="position:static">${p.stock>0?`${p.stock} units available`:'Out of stock'}</span></div>
+            <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:16px 0">
+              <div class="qty-box">
+                <button onclick="adjustProductQty(-1)">-</button>
+                <input id="pdQty" value="1" readonly>
+                <button onclick="adjustProductQty(1,${p.stock})">+</button>
+              </div>
+              <button class="cta" ${p.stock===0?'disabled style="opacity:.5;cursor:not-allowed"':''} onclick="addToCart(${p.id}, Number(document.getElementById('pdQty').value))">Add to Cart</button>
+              <button class="ghost-btn" ${p.stock===0?'disabled style="opacity:.5;cursor:not-allowed"':''} onclick="buyNow(${p.id})">Buy Now</button>
+            </div>
+            <div class="tabs">
+              <button class="tab-btn active" data-tab="desc">Description</button>
+              <button class="tab-btn" data-tab="specs">Specifications</button>
+            </div>
+            <div class="tab-panel" id="tabContent">
+              Premium quality selection suitable for both household and commercial use. Packed and sourced with attention to freshness, consistency and delivery efficiency.
+            </div>
+          </div>
+        </div>
+        <section style="padding-bottom:0">
+          <div class="section-head"><div><h2>Related Products</h2></div></div>
+          <div class="related-row">${related.map(productCard).join('')}</div>
+        </section>
+      `;
+      $$('.tab-btn').forEach(btn=>btn.onclick=()=>{
+        $$('.tab-btn').forEach(x=>x.classList.remove('active'));
+        btn.classList.add('active');
+        $('#tabContent').innerHTML = btn.dataset.tab==='desc'
+          ? 'Premium quality selection suitable for both household and commercial use. Packed and sourced with attention to freshness, consistency and delivery efficiency.'
+          : `<ul><li>Category: ${p.category}</li><li>Origin: FreshCrops trade supply</li><li>Storage: As per product requirement</li><li>Order Type: Retail / Bulk</li></ul>`;
+      });
+    }
+
+    function adjustProductQty(delta,max=999){
+      const el = $('#pdQty');
+      let v = Number(el.value) + delta;
+      if(v<1) v=1;
+      if(v>max) v=max;
+      el.value = v;
+    }
+
+    function buyNow(id){
+      addToCart(id, Number($('#pdQty')?.value || 1));
+      location.hash = '#checkout';
+    }
+
+    function renderCheckoutSummary(){
+      const wrap = $('#checkoutItems');
+      if(!wrap) return;
+      if(!app.cart.length){
+        wrap.innerHTML = `<div class="empty-state">No items in cart.</div>`;
+        $('#checkoutTotal').textContent = price(0);
+        return;
+      }
+      wrap.innerHTML = app.cart.map(item=>{
+        const p = products.find(x=>x.id===item.id);
+        return `<div class="summary-item">
+          <img src="${p.images[0]}" alt="${p.name}">
+          <div style="flex:1">
+            <div style="font-weight:800">${p.name}</div>
+            <div class="sub">Qty: ${item.qty}</div>
+          </div>
+          <div style="font-weight:800">${price(p.price*item.qty)}</div>
+        </div>`;
+      }).join('');
+      $('#checkoutTotal').textContent = price(getCartSubtotal());
+    }
+
+    function setCategoryFilter(cat){
+      setTimeout(()=>{
+        const el = $('#categoryFilter');
+        if(el){ el.value = cat; renderShop(); }
+      },50);
+    }
+
+    function route(){
+      const hash = location.hash.replace('#','') || 'home';
+      $$('.page').forEach(p=>p.classList.remove('active'));
+      $$('.nav-link').forEach(n=>n.classList.remove('active'));
+
+      if(hash.startsWith('product/')){
+        $('#page-product').classList.add('active');
+        renderProduct(hash.split('/')[1]);
+      } else {
+        const page = hash.split('/')[0];
+        const pageEl = document.getElementById(`page-${page}`) || $('#page-home');
+        pageEl.classList.add('active');
+        const nav = document.querySelector(`.nav-link[data-route="${page}"]`);
+        if(nav) nav.classList.add('active');
+      }
+      window.scrollTo({top:0,behavior:'smooth'});
+      closeCart();
+    }
+
+    function initEvents(){
+      $('#menuToggle').onclick = ()=>$('#mobileNav').classList.toggle('show');
+      $('#cartBtn').onclick = openCart;
+      $('#closeCart').onclick = closeCart;
+      $('#overlay').onclick = closeCart;
+      $('#currencyToggle').value = app.currency;
+      $('#currencyToggle').onchange = e=>{
+        app.currency = e.target.value;
+        localStorage.setItem('fc_currency', app.currency);
+        renderFeatured(); renderShop(); updateCartUI();
+        if(location.hash.startsWith('#product/')) renderProduct(location.hash.split('/')[1]);
+      };
+      $('#langToggle').onclick = ()=>{
+        app.lang = app.lang === 'EN' ? 'AR' : 'EN';
+        localStorage.setItem('fc_lang', app.lang);
+        document.body.classList.toggle('rtl', app.lang==='AR');
+        $('#langToggle').textContent = app.lang === 'EN' ? 'AR' : 'EN';
+        toast(app.lang==='AR' ? 'تم التبديل إلى العربية' : 'Switched to English');
+      };
+      $('#searchInput').addEventListener('input', renderShop);
+      ['categoryFilter','availabilityFilter','sortFilter'].forEach(id=>{
+        document.addEventListener('change', e=>{ if(e.target.id===id) renderShop(); });
+      });
+      window.addEventListener('hashchange', route);
+
+      $('#contactForm').onsubmit = e=>{
+        e.preventDefault();
+        toast(t[app.lang].sent);
+        e.target.reset();
+      };
+      $('#newsletterBtn').onclick = ()=>{
+        const email = $('#newsletterEmail').value.trim();
+        if(!email || !email.includes('@')) return toast('Enter a valid email');
+        toast(t[app.lang].subscribed);
+        $('#newsletterEmail').value='';
+      };
+      $$('#paymentOptions .pay-opt').forEach(opt=>{
+        opt.onclick = ()=>{
+          $$('#paymentOptions .pay-opt').forEach(x=>x.classList.remove('active'));
+          opt.classList.add('active');
+          opt.querySelector('input').checked = true;
+          app.payment = opt.dataset.pay;
+          $('#cardFields').classList.toggle('hidden', app.payment !== 'card');
+        };
+      });
+      $('#checkoutForm').onsubmit = e=>{
+        e.preventDefault();
+        if(!app.cart.length){ toast('Your cart is empty'); return; }
+        const order = {
+          name: `${$('#firstName').value} ${$('#lastName').value}`,
+          email: $('#email').value,
+          phone: $('#phone').value,
+          total: price(getCartSubtotal()),
+          payment: app.payment
+        };
+        $('#confirmationDetails').innerHTML = `
+          <p><strong>Customer:</strong> ${order.name}</p>
+          <p><strong>Email:</strong> ${order.email}</p>
+          <p><strong>Phone:</strong> ${order.phone}</p>
+          <p><strong>Payment:</strong> ${order.payment.toUpperCase()}</p>
+          <p><strong>Order Total:</strong> ${order.total}</p>
+        `;
+        app.cart = [];
+        saveCart();
+        updateCartUI();
+        e.target.reset();
+        location.hash = '#confirmation';
+      };
+
+      document.addEventListener('click', e=>{
+        const a = e.target.closest('[data-scroll]');
+        if(a){
+          e.preventDefault();
+          location.hash='#home';
+          setTimeout(()=>document.getElementById(a.dataset.scroll)?.scrollIntoView({behavior:'smooth'}),100);
+        }
+      });
+    }
+
+    renderCategories();
+    renderFeatured();
+    renderShop();
+    updateCartUI();
+    initEvents();
+    route();
+    $('#langToggle').textContent = app.lang === 'EN' ? 'AR' : 'EN';
+    document.body.classList.toggle('rtl', app.lang==='AR');
+  </script>
+</body>
+</html>
